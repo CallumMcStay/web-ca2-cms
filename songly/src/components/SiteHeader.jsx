@@ -17,14 +17,14 @@ const Header = () => {
             to="/"
             sx={{ color: "inherit", textDecoration: "none", fontWeight: "bold" }}
           >
-            Tasky
+            Songly
           </Typography>
 
           <Box component="nav" sx={{ display: "flex", gap: 3 }}>
             {context.isAuthenticated ? (
               <>
                 <Button color="inherit" component={Link} to="/songs">
-                  Tasks
+                  Songs
                 </Button>
                 <Button color="inherit" component={Link} to="/profile">
                   Profile

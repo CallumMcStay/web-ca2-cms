@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 
-const AddTaskForm = (props) => {
+const AddSongForm = (props) => {
   return (
     <Box
       component="form"
@@ -16,7 +16,7 @@ const AddTaskForm = (props) => {
           required
           id="outlined-required"
           name="title"
-          label="Task Title"
+          label="Song Title"
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         />
@@ -53,7 +53,7 @@ const AddTaskForm = (props) => {
         <TextField
           name="description"
           id="outlined-multiline-static"
-          label="Task Details"
+          label="Song Details"
           slotProps={{ inputLabel: { shrink: true } }}
           multiline
           rows={4}
@@ -72,11 +72,11 @@ const AddTaskForm = (props) => {
             width: "95%",
           }}
         >
-          Add Task
+          Add Song
         </Button>
       </div>
     </Box>
   );
 };
 
-export default AddTaskForm;
+export default AddSongForm;

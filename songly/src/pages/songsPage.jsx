@@ -1,17 +1,17 @@
-import Task from '../components/Task';
-import AddTaskForm from '../components/Form';
+import Song from '../components/Song';
+import AddSongForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getTasks, addTask, deleteTask, updateTask } from "../api/songly-api";
+import { getSongs, addSong, deleteSong, updateSong } from "../api/songly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
-function TasksPage() {
+function SongsPage() {
 
-  const [songState, setTaskState] = useState({ songs: [] });
+  const [songState, setSongState] = useState({ songs: [] });
 
   useEffect(() => {
-    getTasks().then(songs => {
-      setTaskState({ songs: songs });
+    getSongs().then(songs => {
+      setSongState({ songs: songs });
     });
   }, []);
 
@@ -27,16 +27,16 @@ function TasksPage() {
   const doneHandler = (songIndex) => {
     const songs = [...songState.songs];
     songs[songIndex].done = !songs[songIndex].done;
-    updateTask(songs[songIndex]);
-    setTaskState({ songs });
+    updateSong(songs[songIndex]);
+    setSongState({ songs });
   }
 
   const deleteHandler = (songIndex) => {
     const songs = [...songState.songs];
     const id = songs[songIndex]._id;
     songs.splice(songIndex, 1);
-    deleteTask(id);
-    setTaskState({ songs });
+    deleteSong(id);
+    setSongState({ songs });
   }
 
   const formChangeHandler = (event) => {
@@ -67,14 +67,14 @@ function TasksPage() {
     event.preventDefault();
     const songs = songState.songs ? [...songState.songs] : [];
     const form = { ...formState };
-    const newTask = await addTask(form);
-    songs.push(newTask);
-    setTaskState({ songs });
+    const newSong = await addSong(form);
+    songs.push(newSong);
+    setSongState({ songs });
   }
 
   return (
     <>
-      {/* Task Card Grid */}
+      {/* Song Card Grid */}
       <Container maxWidth="md" component="main">
         <Grid
           container
@@ -84,7 +84,7 @@ function TasksPage() {
           }}
         >
           {songState.songs.map((song, index) => (
-            <Task
+            <Song
               title={song.title}
               description={song.description}
               deadline={song.deadline}
@@ -92,14 +92,14 @@ function TasksPage() {
               priority={song.priority}
               key={song._id}
               markDone={() => doneHandler(index)}
-              deleteTask={() => deleteHandler(index)}
+              deleteSong={() => deleteHandler(index)}
             />
           ))}
         </Grid>
       </Container>
-      {/* End Task Card Grid */}
+      {/* End Song Card Grid */}
 
-      {/* Footer - Add Task Form */}
+      {/* Footer - Add Song Form */}
       <Container
         component="footer"
         sx={{
@@ -111,7 +111,7 @@ function TasksPage() {
         <Grid container sx={{
           justifyContent: "center"
         }}>
-          <AddTaskForm
+          <AddSongForm
             submit={formSubmitHandler}
             change={formChangeHandler}
           />
@@ -123,4 +123,4 @@ function TasksPage() {
   );
 }
 
-export default TasksPage;
+export default SongsPage;

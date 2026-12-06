@@ -10,7 +10,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import DoneIcon from "@mui/icons-material/Done";
 import Chip from "@mui/material/Chip";
 
-const Task = (props) => {
+const Song = (props) => {
   return (
     <Grid key={props.id} size={{ xs: 12, sm: 6, md: 4 }}>
       <Card
@@ -83,7 +83,7 @@ const Task = (props) => {
             variant="contained"
             size="small"
             sx={{ backgroundColor: "#D32F2F" }}
-            onClick={props.deleteTask}
+            onClick={props.deleteSong}
           >
             Delete
             <DeleteIcon />
@@ -94,4 +94,4 @@ const Task = (props) => {
   );
 };
 
-export default Task;
+export default Song;

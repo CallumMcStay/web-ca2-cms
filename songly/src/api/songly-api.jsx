@@ -1,4 +1,4 @@
-export const getTasks = async () => {
+export const getSongs = async () => {
     const response = await fetch(
         `http://localhost:8080/api/songs`, {
             headers: {
@@ -9,7 +9,7 @@ export const getTasks = async () => {
     return response.json();
 };
 
-export const addTask = async(data) => {
+export const addSong = async(data) => {
     const res = await fetch(
         `http://localhost:8080/api/songs`,
         {
@@ -24,7 +24,7 @@ export const addTask = async(data) => {
         return res.json();
 };
 
-export const deleteTask = async (id) => {
+export const deleteSong = async (id) => {
     const res =  fetch(
         `http://localhost:8080/api/songs/${id}`,
         {
@@ -37,7 +37,7 @@ export const deleteTask = async (id) => {
     return res;
 };
 
-export const updateTask = async (data) => {
+export const updateSong = async (data) => {
     const res = await fetch(
         `http://localhost:8080/api/songs/${data._id}`,
         {
