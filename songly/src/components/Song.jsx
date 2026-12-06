@@ -15,7 +15,8 @@ const Song = (props) => {
     <Grid key={props.id} size={{ xs: 12, sm: 6, md: 4 }}>
       <Card
         sx={{
-          backgroundColor: props.favorite ? "#ECEFF1" : "#FFFFFF",
+          border: props.favorite ? "1px solid #1DB954" : "1px solid #E0E0E0",
+          backgroundColor: props.favorite ? "background.paper" : "#FFFFFF",
           padding: "20px",
           boxShadow: 3,
           borderRadius: "8px",
@@ -24,8 +25,8 @@ const Song = (props) => {
         <CardHeader
           title={props.title}
           sx={{
-            backgroundColor: "#3F51B5",
-            color: "#FFFFFF",
+            backgroundColor: "primary.main",
+            color: "black",
             borderRadius: "5px",
             padding: "20px",
             textAlign: "center",
@@ -45,8 +46,7 @@ const Song = (props) => {
             <Chip
               label={`Due: ${props.genre}`}
               sx={{
-                backgroundColor:
-                  props.genre === "Pop" ? "#D32F2F" : "#ED6C02",
+                backgroundColor: "primary.main",
                 color: "#FFFFFF",
                 fontWeight: "bold",
               }}
@@ -67,8 +67,7 @@ const Song = (props) => {
             <Chip
               label={`Due: ${props.releasedate}`}
               sx={{
-                backgroundColor:
-                  props.releasedate === "Today" ? "#D32F2F" : "#ED6C02",
+                backgroundColor: "primary.main",
                 color: "#FFFFFF",
                 fontWeight: "bold",
               }}
@@ -95,17 +94,17 @@ const Song = (props) => {
           <Button
             variant="contained"
             size="small"
-            sx={{ backgroundColor: "#2E7D32" }}
+            sx={{ backgroundColor: "color=primary", color: "#FFFFFF" }}
             onClick={props.markDone}
           >
             Favorite
-            <FavoriteIcon />
+            <FavoriteIcon/>
           </Button>
 
           <Button
             variant="contained"
             size="small"
-            sx={{ backgroundColor: "#D32F2F" }}
+            sx={{ backgroundColor: "#E22134", color: "#FFFFFF" }}
             onClick={props.deleteSong}
           >
             Delete
