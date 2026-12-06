@@ -31,7 +31,30 @@ const Song = (props) => {
             textAlign: "center",
           }}
         />
+
         <CardContent>
+           <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "baseline",
+              mb: 2,
+              padding: "5px",
+            }}
+          >
+            <Chip
+              label={`Due: ${props.genre}`}
+              sx={{
+                backgroundColor:
+                  props.genre === "Pop" ? "#D32F2F" : "#ED6C02",
+                color: "#FFFFFF",
+                fontWeight: "bold",
+              }}
+              variant="filled"
+              size="small"
+            />
+          </Box>
+
           <Box
             sx={{
               display: "flex",

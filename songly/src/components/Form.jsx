@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
+import MenuItem from '@mui/material/MenuItem';
 
 const AddSongForm = (props) => {
   return (
@@ -26,7 +27,7 @@ const AddSongForm = (props) => {
         <TextField
           required
           name="releasedate"
-          label="Deadline"
+          label="Release Date"
           slotProps={{ inputLabel: { shrink: true } }}
           type="date"
           onChange={(event) => props.change(event)}
@@ -34,19 +35,22 @@ const AddSongForm = (props) => {
       </div>
 
       <div>
-        <datalist id="genre-options">
-          <option value="Low" />
-          <option value="Medium" />
-          <option value="High" />
-        </datalist>
         <TextField
+          select
           required
           name="genre"
           label="Genre"
+          defaultValue=""
           slotProps={{ inputLabel: { shrink: true } }}
-          list="genre-options"
           onChange={(event) => props.change(event)}
-        />
+        >
+        <MenuItem value="Pop">Pop</MenuItem>
+        <MenuItem value="R&B">R&B</MenuItem>
+        <MenuItem value="Rock">Rock</MenuItem>
+        <MenuItem value="Jazz">Jazz</MenuItem>
+        <MenuItem value="Classical">Classical</MenuItem>
+        <MenuItem value="Hip Hop">Hip Hop</MenuItem>
+        </TextField>
       </div>
 
       <div>
