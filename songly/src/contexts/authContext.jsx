@@ -1,5 +1,5 @@
 import { useState, createContext } from "react";
-import { login, signup } from "../api/tasky-api";
+import { login, signup } from "../api/songly-api";
 
 export const AuthContext = createContext(null); //eslint-disable-line
 

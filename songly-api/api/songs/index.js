@@ -1,22 +1,22 @@
 import express from 'express';
-import Task from './taskModel';
+import Task from './songModel';
 import asyncHandler from 'express-async-handler';
 
 const router = express.Router(); // eslint-disable-line
 
-// Get a user's tasks
+// Get a user's songs
 router.get('/', async (req, res) => {
     console.log(req.user);
-    const tasks = await Task.find({ userId: `${req.user._id}`});
-    res.status(200).json(tasks);
+    const songs = await Task.find({ userId: `${req.user._id}`});
+    res.status(200).json(songs);
 });
 
-// create a task
+// create a song
 router.post('/', asyncHandler(async (req, res) => {
     const newTask = req.body;
     newTask.userId = req.user._id;
-    const task = await Task(newTask).save();
-    res.status(201).json(task);
+    const song = await Task(newTask).save();
+    res.status(201).json(song);
 }));
 
 //Update Task
@@ -45,8 +45,8 @@ router.delete('/:id', async (req, res) => {
 });
 
 router.get('/user/:uid', async (req, res) => {
-    const tasks = await Task.find({ userId: `${req.params.uid}`}).populate('userId', 'username');
-    res.status(200).json(tasks);
+    const songs = await Task.find({ userId: `${req.params.uid}`}).populate('userId', 'username');
+    res.status(200).json(songs);
 });
 
 export default router;

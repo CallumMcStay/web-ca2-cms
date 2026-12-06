@@ -1,17 +1,17 @@
 import Task from '../components/Task';
 import AddTaskForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getTasks, addTask, deleteTask, updateTask } from "../api/tasky-api";
+import { getTasks, addTask, deleteTask, updateTask } from "../api/songly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
 function TasksPage() {
 
-  const [taskState, setTaskState] = useState({ tasks: [] });
+  const [songState, setTaskState] = useState({ songs: [] });
 
   useEffect(() => {
-    getTasks().then(tasks => {
-      setTaskState({ tasks: tasks });
+    getTasks().then(songs => {
+      setTaskState({ songs: songs });
     });
   }, []);
 
@@ -24,19 +24,19 @@ function TasksPage() {
 
   //console.log(formState);
 
-  const doneHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    tasks[taskIndex].done = !tasks[taskIndex].done;
-    updateTask(tasks[taskIndex]);
-    setTaskState({ tasks });
+  const doneHandler = (songIndex) => {
+    const songs = [...songState.songs];
+    songs[songIndex].done = !songs[songIndex].done;
+    updateTask(songs[songIndex]);
+    setTaskState({ songs });
   }
 
-  const deleteHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    const id = tasks[taskIndex]._id;
-    tasks.splice(taskIndex, 1);
+  const deleteHandler = (songIndex) => {
+    const songs = [...songState.songs];
+    const id = songs[songIndex]._id;
+    songs.splice(songIndex, 1);
     deleteTask(id);
-    setTaskState({ tasks });
+    setTaskState({ songs });
   }
 
   const formChangeHandler = (event) => {
@@ -65,11 +65,11 @@ function TasksPage() {
   
   const formSubmitHandler = async (event) => {
     event.preventDefault();
-    const tasks = taskState.tasks ? [...taskState.tasks] : [];
+    const songs = songState.songs ? [...songState.songs] : [];
     const form = { ...formState };
     const newTask = await addTask(form);
-    tasks.push(newTask);
-    setTaskState({ tasks });
+    songs.push(newTask);
+    setTaskState({ songs });
   }
 
   return (
@@ -83,14 +83,14 @@ function TasksPage() {
             justifyContent: "center"
           }}
         >
-          {taskState.tasks.map((task, index) => (
+          {songState.songs.map((song, index) => (
             <Task
-              title={task.title}
-              description={task.description}
-              deadline={task.deadline}
-              done={task.done}
-              priority={task.priority}
-              key={task._id}
+              title={song.title}
+              description={song.description}
+              deadline={song.deadline}
+              done={song.done}
+              priority={song.priority}
+              key={song._id}
               markDone={() => doneHandler(index)}
               deleteTask={() => deleteHandler(index)}
             />

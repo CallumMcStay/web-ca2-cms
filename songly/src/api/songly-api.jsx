@@ -1,6 +1,6 @@
 export const getTasks = async () => {
     const response = await fetch(
-        `http://localhost:8080/api/tasks`, {
+        `http://localhost:8080/api/songs`, {
             headers: {
                 'Authorization': window.localStorage.getItem('token')
             }
@@ -11,7 +11,7 @@ export const getTasks = async () => {
 
 export const addTask = async(data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks`,
+        `http://localhost:8080/api/songs`,
         {
             method: 'POST',
             headers: {
@@ -26,7 +26,7 @@ export const addTask = async(data) => {
 
 export const deleteTask = async (id) => {
     const res =  fetch(
-        `http://localhost:8080/api/tasks/${id}`,
+        `http://localhost:8080/api/songs/${id}`,
         {
             method: 'DELETE',
             headers: {
@@ -39,7 +39,7 @@ export const deleteTask = async (id) => {
 
 export const updateTask = async (data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks/${data._id}`,
+        `http://localhost:8080/api/songs/${data._id}`,
         {
             method: 'PUT',
             headers: {
