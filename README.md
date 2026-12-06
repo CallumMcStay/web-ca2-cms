@@ -1,3 +1,3 @@
-# web-api-labs
+# Web Development CA2
 
-Practical labs for the WAD2 module.
+CA2 Assignment for Web Development 2
