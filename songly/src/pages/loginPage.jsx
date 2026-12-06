@@ -12,7 +12,7 @@ const LoginPage = () => {
   const [errorMessage, setErrorMessage] = useState("");
 
   const login = async () => {
-    setErrorMessage("Something went wrong, please try again.");
+    setErrorMessage("");
     const result = await context.authenticate(artistName, password);
     if (!result.token) {
       setErrorMessage(result.msg);

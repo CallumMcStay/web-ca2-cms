@@ -22,6 +22,7 @@ const AuthContextProvider = (props) => {
       setIsAuthenticated(true);
       setArtistName(artistname);
     }
+    return result;
   };
 
   const register = async (artistname, password) => {
