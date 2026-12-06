@@ -25,7 +25,7 @@ const AddSongForm = (props) => {
       <div>
         <TextField
           required
-          name="deadline"
+          name="releasedate"
           label="Deadline"
           slotProps={{ inputLabel: { shrink: true } }}
           type="date"
@@ -34,24 +34,24 @@ const AddSongForm = (props) => {
       </div>
 
       <div>
-        <datalist id="priority-options">
+        <datalist id="genre-options">
           <option value="Low" />
           <option value="Medium" />
           <option value="High" />
         </datalist>
         <TextField
           required
-          name="priority"
-          label="Priority"
+          name="genre"
+          label="Genre"
           slotProps={{ inputLabel: { shrink: true } }}
-          list="priority-options"
+          list="genre-options"
           onChange={(event) => props.change(event)}
         />
       </div>
 
       <div>
         <TextField
-          name="description"
+          name="album"
           id="outlined-multiline-static"
           label="Song Details"
           slotProps={{ inputLabel: { shrink: true } }}

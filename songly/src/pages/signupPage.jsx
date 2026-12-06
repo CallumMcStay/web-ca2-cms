@@ -32,7 +32,7 @@ const SignUpPage = () => {
         </Typography>
 
         <Typography>
-          You must register a artistname and password to log in.
+          You must register an artistname and password to log in.
           Artistnames must be unique and passwords must contain a
           minimum of 8 characters (with at least one uppercase
           letter, one lowercase letter, one number, and one symbol).

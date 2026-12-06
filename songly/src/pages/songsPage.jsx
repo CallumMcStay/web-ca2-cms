@@ -17,16 +17,16 @@ function SongsPage() {
 
   const [formState, setFormState] = useState({
     title: "",
-    description: "",
-    deadline: "",
-    priority: "Low"
+    album: "",
+    releasedate: "",
+    genre: "Low"
   });
 
   //console.log(formState);
 
   const doneHandler = (songIndex) => {
     const songs = [...songState.songs];
-    songs[songIndex].done = !songs[songIndex].done;
+    songs[songIndex].favourite = !songs[songIndex].favourite;
     updateSong(songs[songIndex]);
     setSongState({ songs });
   }
@@ -46,14 +46,14 @@ function SongsPage() {
       case "title":
         form.title = event.target.value;
         break;
-      case "description":
-        form.description = event.target.value;
+      case "album":
+        form.album = event.target.value;
         break;
-      case "deadline":
-        form.deadline = event.target.value;
+      case "releasedate":
+        form.releasedate = event.target.value;
         break;
-      case "priority":
-        form.priority = event.target.value;
+      case "genre":
+        form.genre = event.target.value;
         break;
       default:
         form = formState;
@@ -86,10 +86,10 @@ function SongsPage() {
           {songState.songs.map((song, index) => (
             <Song
               title={song.title}
-              description={song.description}
-              deadline={song.deadline}
-              done={song.done}
-              priority={song.priority}
+              album={song.album}
+              releasedate={song.releasedate}
+              favourite={song.favourite}
+              genre={song.genre}
               key={song._id}
               markDone={() => doneHandler(index)}
               deleteSong={() => deleteHandler(index)}

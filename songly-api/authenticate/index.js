@@ -12,7 +12,7 @@ const authenticate = async (request, response, next) => {
         const decoded = await jwt.verify(token, process.env.SECRET); 
         console.log(decoded);
 
-        // Assuming decoded contains a artistname field
+        // Assuming decoded contains an artistname field
         const artist = await Artist.findByArtistName(decoded.artistname); 
         if (!artist) {
             throw new Error('Artist not found');

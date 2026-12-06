@@ -4,11 +4,11 @@ const Schema = mongoose.Schema;
 
 const SongSchema = new Schema({
   title: { type: String, required: true },
-  description: String,
-  deadline: Date,
-  done: Boolean,
+  album: String,
+  releasedate: Date,
+  favourite: Boolean,
   artistId: { type: Schema.Types.ObjectId, ref: 'Artist' },
-  priority: { type: String, enum: ["Low", "Medium", "High"], required: true },
+  genre: { type: String, enum: ["Low", "Medium", "High"], required: true },
   created_at: Date,
   updated_at: Date,
 });
@@ -16,6 +16,6 @@ const SongSchema = new Schema({
 const dateValidator = (date) => {
     return date > new Date();
 }
-SongSchema.path("deadline").validate(dateValidator);
+SongSchema.path("releasedate").validate(dateValidator);
 
 export default mongoose.model("Song", SongSchema);
