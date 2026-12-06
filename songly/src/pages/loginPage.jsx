@@ -7,13 +7,13 @@ import { Container, Typography, TextField, Button, Stack } from "@mui/material";
 const LoginPage = () => {
   const context = useContext(AuthContext);
 
-  const [userName, setUserName] = useState("");
+  const [artistName, setArtistName] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
   const login = async () => {
     setErrorMessage("Something went wrong, please try again.");
-    const result = await context.authenticate(userName, password);
+    const result = await context.authenticate(artistName, password);
     if (!result.token) {
       setErrorMessage(result.msg);
     }
@@ -21,7 +21,7 @@ const LoginPage = () => {
 
   let location = useLocation();
 
-  // Set 'from' to path where browser is redirected after a successful login - either / or the protected path user requested
+  // Set 'from' to path where browser is redirected after a successful login - either / or the protected path artist requested
   const { from } = location.state
     ? { from: location.state.from.pathname }
     : { from: "/" };
@@ -38,10 +38,10 @@ const LoginPage = () => {
         <Typography>You must log in to view the protected pages</Typography>
 
         <TextField
-          id="username"
-          label="User name"
+          id="artistname"
+          label="Artist name"
           onChange={(e) => {
-            setUserName(e.target.value);
+            setArtistName(e.target.value);
           }}
         />
 

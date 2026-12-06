@@ -46,7 +46,7 @@ const Header = () => {
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           {context.isAuthenticated ? (
             <>
-              <Typography>Welcome {context.userName}!</Typography>
+              <Typography>Welcome {context.artistName}!</Typography>
               <Button
                 color="inherit"
                 variant="outlined"

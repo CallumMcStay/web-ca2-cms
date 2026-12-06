@@ -4,17 +4,17 @@ import asyncHandler from 'express-async-handler';
 
 const router = express.Router(); // eslint-disable-line
 
-// Get a user's songs
+// Get an artist's songs
 router.get('/', async (req, res) => {
-    console.log(req.user);
-    const songs = await Song.find({ userId: `${req.user._id}`});
+    console.log(req.artist);
+    const songs = await Song.find({ artistId: `${req.artist._id}`});
     res.status(200).json(songs);
 });
 
 // create a song
 router.post('/', asyncHandler(async (req, res) => {
     const newSong = req.body;
-    newSong.userId = req.user._id;
+    newSong.artistId = req.artist._id;
     const song = await Song(newSong).save();
     res.status(201).json(song);
 }));
@@ -44,8 +44,8 @@ router.delete('/:id', async (req, res) => {
     }
 });
 
-router.get('/user/:uid', async (req, res) => {
-    const songs = await Song.find({ userId: `${req.params.uid}`}).populate('userId', 'username');
+router.get('/artist/:uid', async (req, res) => {
+    const songs = await Song.find({ artistId: `${req.params.uid}`}).populate('artistId', 'artistname');
     res.status(200).json(songs);
 });
 

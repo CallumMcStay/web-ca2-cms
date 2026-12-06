@@ -10,7 +10,7 @@ const ProfilePage = () => {
   return (
     <Container sx={{ textAlign: "center" }}>
       {context.isAuthenticated ? (
-        <Typography variant="h6">User profile: {context.userName}</Typography>
+        <Typography variant="h6">Artist profile: {context.artistName}</Typography>
       ) : (
         <>
           <Typography variant="h6">

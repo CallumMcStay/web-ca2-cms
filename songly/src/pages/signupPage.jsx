@@ -5,7 +5,7 @@ import { Container, Typography, TextField, Button, Stack } from "@mui/material";
 
 const SignUpPage = () => {
   const context = useContext(AuthContext);
-  const [userName, setUserName] = useState("");
+  const [artistName, setArtistName] = useState("");
   const [password, setPassword] = useState("");
   const [passwordAgain, setPasswordAgain] = useState("");
   const [registered, setRegistered] = useState(false);
@@ -15,7 +15,7 @@ const SignUpPage = () => {
     const validPassword = passwordRegEx.test(password);
 
     if (validPassword && password === passwordAgain) {
-      let result = await context.register(userName, password);
+      let result = await context.register(artistName, password);
       setRegistered(result);
     }
   };
@@ -32,17 +32,17 @@ const SignUpPage = () => {
         </Typography>
 
         <Typography>
-          You must register a username and password to log in.
-          Usernames must be unique and passwords must contain a
+          You must register a artistname and password to log in.
+          Artistnames must be unique and passwords must contain a
           minimum of 8 characters (with at least one uppercase
           letter, one lowercase letter, one number, and one symbol).
         </Typography>
 
         <TextField
-          label="User name"
-          value={userName}
+          label="Artist name"
+          value={artistName}
           onChange={e => {
-            setUserName(e.target.value);
+            setArtistName(e.target.value);
           }}
         />
 

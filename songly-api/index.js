@@ -3,7 +3,7 @@ import express from 'express';
 import songsRouter from './api/songs';
 import './db';
 import cors from 'cors';
-import usersRouter from './api/users';
+import artistsRouter from './api/artists';
 import authenticate from './authenticate';
 
 dotenv.config();
@@ -25,7 +25,7 @@ app.use(express.static('public'));
 app.use(express.json());
 
 app.use('/api/songs', authenticate, songsRouter);
-app.use('/api/users', usersRouter);
+app.use('/api/artists', artistsRouter);
 
 app.use(errHandler);
 

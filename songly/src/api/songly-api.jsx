@@ -52,25 +52,25 @@ export const updateSong = async (data) => {
         return res.json();
 };
 
-export const login = async (username, password) => {
-    const response = await fetch('http://localhost:8080/api/users', {
+export const login = async (artistname, password) => {
+    const response = await fetch('http://localhost:8080/api/artists', {
         headers: {
             'Content-Type': 'application/json',
             'Authorization': window.localStorage.getItem('token')
         },
         method: 'post',
-        body: JSON.stringify({ username: username, password: password })
+        body: JSON.stringify({ artistname: artistname, password: password })
     });
     return response.json();
 };
 
-export const signup = async (username, password) => {
-    const response = await fetch('http://localhost:8080/api/users?action=register', {
+export const signup = async (artistname, password) => {
+    const response = await fetch('http://localhost:8080/api/artists?action=register', {
         headers: {
             'Content-Type': 'application/json'
         },
         method: 'post',
-        body: JSON.stringify({ username: username, password: password })
+        body: JSON.stringify({ artistname: artistname, password: password })
     });
     return response.json();
 };

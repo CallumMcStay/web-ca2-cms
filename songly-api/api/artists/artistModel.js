@@ -3,20 +3,20 @@ import bcrypt from 'bcrypt';
 
 const Schema = mongoose.Schema;
 
-const UserSchema = new Schema({
-  username: { type: String, unique: true, required: true},
+const ArtistSchema = new Schema({
+  artistname: { type: String, unique: true, required: true},
   password: {type: String, required: true}
 });
 
-UserSchema.methods.comparePassword = async function (passw) {
+ArtistSchema.methods.comparePassword = async function (passw) {
     return await bcrypt.compare(passw, this.password);
 };
 
-UserSchema.statics.findByUserName = function (username) {
-  return this.findOne({ username: username });
+ArtistSchema.statics.findByArtistName = function (artistname) {
+  return this.findOne({ artistname: artistname });
 };
 
-UserSchema.pre('save', async function() {
+ArtistSchema.pre('save', async function() {
     const saltRounds = 12;
     if (this.isModified('password') || this.isNew) {
         try{
@@ -28,4 +28,4 @@ UserSchema.pre('save', async function() {
     }
 });
 
-export default mongoose.model('User', UserSchema);
+export default mongoose.model('Artist', ArtistSchema);
