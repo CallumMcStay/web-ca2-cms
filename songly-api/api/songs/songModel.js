@@ -6,7 +6,7 @@ const SongSchema = new Schema({
   title: { type: String, required: true },
   album: String,
   releasedate: Date,
-  favourite: Boolean,
+  favorite: Boolean,
   artistId: { type: Schema.Types.ObjectId, ref: 'Artist' },
   genre: { type: String, enum: ["Low", "Medium", "High"], required: true },
   created_at: Date,

@@ -7,7 +7,7 @@ import CardHeader from "@mui/material/CardHeader";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import DeleteIcon from "@mui/icons-material/Delete";
-import DoneIcon from "@mui/icons-material/Favourite";
+import FavoriteIcon from "@mui/icons-material/Favorite";
 import Chip from "@mui/material/Chip";
 
 const Song = (props) => {
@@ -15,7 +15,7 @@ const Song = (props) => {
     <Grid key={props.id} size={{ xs: 12, sm: 6, md: 4 }}>
       <Card
         sx={{
-          backgroundColor: props.favourite ? "#ECEFF1" : "#FFFFFF",
+          backgroundColor: props.favorite ? "#ECEFF1" : "#FFFFFF",
           padding: "20px",
           boxShadow: 3,
           borderRadius: "8px",
@@ -75,8 +75,8 @@ const Song = (props) => {
             sx={{ backgroundColor: "#2E7D32" }}
             onClick={props.markDone}
           >
-            Favourite
-            <DoneIcon />
+            Favorite
+            <FavoriteIcon />
           </Button>
 
           <Button

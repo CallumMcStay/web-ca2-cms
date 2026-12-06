@@ -26,7 +26,7 @@ function SongsPage() {
 
   const doneHandler = (songIndex) => {
     const songs = [...songState.songs];
-    songs[songIndex].favourite = !songs[songIndex].favourite;
+    songs[songIndex].favorite = !songs[songIndex].favorite;
     updateSong(songs[songIndex]);
     setSongState({ songs });
   }
@@ -88,7 +88,7 @@ function SongsPage() {
               title={song.title}
               album={song.album}
               releasedate={song.releasedate}
-              favourite={song.favourite}
+              favorite={song.favorite}
               genre={song.genre}
               key={song._id}
               markDone={() => doneHandler(index)}
