@@ -21,13 +21,34 @@ router.post(
   }),
 );
 
+// get songs from favorites
+router.get("/api/songs/favorites", async (req, res) => {
+  const songs = await Song.find({ artistId: req.artist._id, favorite: true });
+  res.status(200).json(songs);
+});
+
+// Post a song to favorites
+router.post("/api/songs/favorites/:id", async (req, res) => {
+  const songId = req.params.id;
+  const song = await Song.findOne({ _id: songId, artistId: req.artist._id });
+  if (!song) {
+    return res.status(404).json({ code: 404, msg: "Song not found" });
+  }
+  song.favorite = true;
+  await song.save();
+  res.status(200).json({ code: 200, msg: "Song added to favorites" });
+});
+
+// put a song to favorites
+
+// delete a song from favorites
+
 //Update Song
 router.put("/:id", async (req, res) => {
   if (req.body._id) delete req.body._id;
   const result = await Song.updateOne(
     {
-      _id: req.params.id,
-      artistId: req.artist._id,
+      _id: req.params.id
     },
     req.body,
     { runValidators: true },
