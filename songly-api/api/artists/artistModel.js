@@ -5,7 +5,8 @@ const Schema = mongoose.Schema;
 
 const ArtistSchema = new Schema({
   artistname: { type: String, unique: true, required: true},
-  password: {type: String, required: true}
+  password: {type: String, required: true},
+  favoriteSongs: [{ type: Schema.Types.ObjectId, ref: 'Song' }],
 });
 
 ArtistSchema.methods.comparePassword = async function (passw) {

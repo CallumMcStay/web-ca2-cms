@@ -35,6 +35,19 @@ export const addSong = async(data) => {
         return res.json();
 };
 
+export const addSongToFavorites = async(id) => {
+    const res = await fetch(
+        `http://localhost:8080/api/songs/favorites/${id}`,
+        {
+            method: 'POST',
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+        return res.json();
+};
+
 export const deleteSong = async (id) => {
     const res =  fetch(
         `http://localhost:8080/api/songs/${id}`,
