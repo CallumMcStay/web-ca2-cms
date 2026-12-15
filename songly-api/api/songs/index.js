@@ -35,7 +35,10 @@ router.post("/favorites/:id", async (req, res) => {
   if (!song) {
     return res.status(404).json({ code: 404, msg: "Song not found" });
   }
-  song.favorite = $addToSet(song.favorite, req.artist._id);
+  await Artist.updateOne(
+    { _id: req.artist._id },
+    { $addToSet: { favoriteSongs: song._id } }
+  );
   await song.save();
   res.status(200).json({ code: 200, msg: "Song added to favorites" });
 });

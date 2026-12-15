@@ -8,7 +8,7 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import DeleteIcon from "@mui/icons-material/Delete";
 import FavoriteIcon from "@mui/icons-material/Favorite";
-import EditIcon from "@mui/icons-material/Edit";``
+import EditIcon from "@mui/icons-material/Edit";
 import Chip from "@mui/material/Chip";
 
 const Song = (props) => {
@@ -96,7 +96,7 @@ const Song = (props) => {
             variant="contained"
             size="small"
             sx={{ backgroundColor: "color=primary", color: "#FFFFFF" }}
-            onClick={props.markDone}
+            onClick={props.favoriteSong}
           >
             <FavoriteIcon />
           </Button>

@@ -1,7 +1,7 @@
 import Song from '../components/Song';
 import AddSongForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getSongs, addSong, deleteSong, updateSong } from "../api/songly-api";
+import { getSongs, addSong, deleteSong, updateSong, addSongToFavorites } from "../api/songly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -30,6 +30,12 @@ function SongsPage() {
     songs[songIndex].favorite = !songs[songIndex].favorite;
     updateSong(songs[songIndex]);
     setSongState({ songs });
+  }
+
+  const favoriteSongHandler = (songIndex) => {
+    const songs = [...songState.songs];
+    const songId = songs[songIndex]._id;
+    addSongToFavorites(songId);
   }
 
   const deleteHandler = (songIndex) => {
@@ -120,6 +126,7 @@ function SongsPage() {
               markDone={() => doneHandler(index)}
               deleteSong={() => deleteHandler(index)}
               editSong={() => editHandler(index)}
+              favoriteSong={() => favoriteSongHandler(index)}
             />
           ))}
         </Grid>
