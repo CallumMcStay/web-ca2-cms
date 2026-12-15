@@ -1,18 +1,18 @@
 import Song from '../components/Song';
 import AddSongForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getSongs, addSong, deleteSong, updateSong } from "../api/songly-api";
+import { addSong, deleteSong, updateSong, getFavoriteSongs } from "../api/songly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
-function SongsPage() {
+function FavoriteSongsPage() {
 
-  const [songState, setSongState] = useState({ songs: [] });
+  const [favoriteSongState, setFavoriteSongState] = useState({ favouriteSongs: [] });
   const [editState, setEditState] = useState({ edit: false, id: null });
 
   useEffect(() => {
-    getSongs().then(songs => {
-      setSongState({ songs: songs });
+    getFavoriteSongs().then(songs => {
+      setFavoriteSongState({ favouriteSongs: songs });
     });
   }, []);
 
@@ -23,25 +23,23 @@ function SongsPage() {
     genre: ""
   });
 
-  //console.log(formState);
-
   const doneHandler = (songIndex) => {
-    const songs = [...songState.songs];
+    const songs = [...favoriteSongState.favouriteSongs];
     songs[songIndex].favorite = !songs[songIndex].favorite;
     updateSong(songs[songIndex]);
-    setSongState({ songs });
+    setFavoriteSongState({ favouriteSongs: songs });
   }
 
   const deleteHandler = (songIndex) => {
-    const songs = [...songState.songs];
+    const songs = [...favoriteSongState.favouriteSongs];
     const id = songs[songIndex]._id;
     songs.splice(songIndex, 1);
     deleteSong(id);
-    setSongState({ songs });
+    setFavoriteSongState({ favouriteSongs: songs });
   }
 
   const editHandler = (songIndex) => {
-    const songs = [...songState.songs];
+    const songs = [...favoriteSongState.favouriteSongs];
     setEditState({ edit: true, id: songs[songIndex]._id });
     setFormState({
       title: songs[songIndex].title,
@@ -77,7 +75,7 @@ function SongsPage() {
   
   const formSubmitHandler = async (event) => {
     event.preventDefault();
-    const songs = songState.songs ? [...songState.songs] : [];
+    const songs = favoriteSongState.favouriteSongs ? [...favoriteSongState.favouriteSongs] : [];
     const form = { ...formState };
     if (editState.edit) {
       const index = songs.findIndex(song => song._id === editState.id);
@@ -89,7 +87,7 @@ function SongsPage() {
       const newSong = await addSong(form);
       songs.push(newSong);
     }
-     setSongState({ songs });
+     setFavoriteSongState({ favouriteSongs: songs });
      setFormState({
       title: "",
       album: "",
@@ -109,7 +107,7 @@ function SongsPage() {
             justifyContent: "center"
           }}
         >
-          {songState.songs.map((song, index) => (
+          {favoriteSongState.favouriteSongs.map((song, index) => (
             <Song
               title={song.title}
               album={song.album}
@@ -152,4 +150,4 @@ function SongsPage() {
   );
 }
 
-export default SongsPage;
+export default FavoriteSongsPage;

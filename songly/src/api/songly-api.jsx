@@ -9,6 +9,17 @@ export const getSongs = async () => {
     return response.json();
 };
 
+export const getFavoriteSongs = async () => {
+    const response = await fetch(
+        `http://localhost:8080/api/songs/favorites`, {
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return response.json();
+};
+
 export const addSong = async(data) => {
     const res = await fetch(
         `http://localhost:8080/api/songs`,

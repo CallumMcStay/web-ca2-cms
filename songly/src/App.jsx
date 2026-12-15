@@ -4,6 +4,7 @@ import SignupPage from "./pages/signupPage";
 import SongsPage from "./pages/songsPage";
 import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
+import FavoriteSongsPage from "./pages/favoriteSongsPage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
 import { Container, Typography } from "@mui/material";
@@ -43,6 +44,7 @@ const App = () => {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/songs/favorites" element={<FavoriteSongsPage />} />
             <Route element={<ProtectedRoutes />}>
               <Route path="/songs" element={<SongsPage />} />
             </Route>

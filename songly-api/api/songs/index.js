@@ -22,13 +22,13 @@ router.post(
 );
 
 // get songs from favorites
-router.get("/api/songs/favorites", async (req, res) => {
+router.get("/favorites", async (req, res) => {
   const songs = await Song.find({ artistId: req.artist._id, favorite: true });
   res.status(200).json(songs);
 });
 
 // Post a song to favorites
-router.post("/api/songs/favorites/:id", async (req, res) => {
+router.post("/favorites/:id", async (req, res) => {
   const songId = req.params.id;
   const song = await Song.findOne({ _id: songId, artistId: req.artist._id });
   if (!song) {
