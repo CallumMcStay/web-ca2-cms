@@ -60,6 +60,7 @@ const AddSongForm = (props) => {
           name="album"
           id="outlined-multiline-static"
           label="Album"
+          value={props.form.album}
           slotProps={{ inputLabel: { shrink: true } }}
           multiline
           rows={4}
