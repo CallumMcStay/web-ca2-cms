@@ -57,7 +57,7 @@ const AddSongForm = (props) => {
         <TextField
           name="album"
           id="outlined-multiline-static"
-          label="Song Details"
+          label="Album"
           slotProps={{ inputLabel: { shrink: true } }}
           multiline
           rows={4}

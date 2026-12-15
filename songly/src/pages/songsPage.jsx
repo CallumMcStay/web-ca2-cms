@@ -8,6 +8,7 @@ import Container from '@mui/material/Container';
 function SongsPage() {
 
   const [songState, setSongState] = useState({ songs: [] });
+  const [editState, setEditState] = useState({ edit: false, id: null });
 
   useEffect(() => {
     getSongs().then(songs => {
@@ -19,7 +20,7 @@ function SongsPage() {
     title: "",
     album: "",
     releasedate: "",
-    genre: "Low"
+    genre: ""
   });
 
   //console.log(formState);
@@ -37,6 +38,17 @@ function SongsPage() {
     songs.splice(songIndex, 1);
     deleteSong(id);
     setSongState({ songs });
+  }
+
+  const editHandler = (songIndex) => {
+    const songs = [...songState.songs];
+    setEditState({ edit: true, id: songs[songIndex]._id });
+    setFormState({
+      title: songs[songIndex].title,
+      album: songs[songIndex].album,
+      releasedate: songs[songIndex].releasedate.slice(0, 10),
+      genre: songs[songIndex].genre
+    });
   }
 
   const formChangeHandler = (event) => {
@@ -67,9 +79,23 @@ function SongsPage() {
     event.preventDefault();
     const songs = songState.songs ? [...songState.songs] : [];
     const form = { ...formState };
-    const newSong = await addSong(form);
-    songs.push(newSong);
-    setSongState({ songs });
+    if (editState.edit) {
+      const index = songs.findIndex(song => song._id === editState.id);
+      const editedSong = { ...songs[index], ...form };
+      await updateSong(editedSong);
+      songs[index] = editedSong;
+      setEditState({ edit: false, id: null });
+    } else {
+      const newSong = await addSong(form);
+      songs.push(newSong);
+    }
+     setSongState({ songs });
+     setFormState({
+      title: "",
+      album: "",
+      releasedate: "",
+      genre: ""
+    });
   }
 
   return (
@@ -93,6 +119,7 @@ function SongsPage() {
               key={song._id}
               markDone={() => doneHandler(index)}
               deleteSong={() => deleteHandler(index)}
+              editSong={() => editHandler(index)}
             />
           ))}
         </Grid>
@@ -114,6 +141,8 @@ function SongsPage() {
           <AddSongForm
             submit={formSubmitHandler}
             change={formChangeHandler}
+            form={formState}
+            editing={editState.edit}
           />
         </Grid>
       </Container>
