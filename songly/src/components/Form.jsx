@@ -16,7 +16,7 @@ const AddSongForm = (props) => {
         <TextField
           required
           id="outlined-required"
-          name="title"
+          value={props.form.title}
           label="Song Title"
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
@@ -26,7 +26,7 @@ const AddSongForm = (props) => {
       <div>
         <TextField
           required
-          name="releasedate"
+          value={props.form.releasedate}
           label="Release Date"
           slotProps={{ inputLabel: { shrink: true } }}
           type="date"
@@ -38,7 +38,7 @@ const AddSongForm = (props) => {
         <TextField
           select
           required
-          name="genre"
+          value={props.form.genre}
           label="Genre"
           defaultValue=""
           slotProps={{ inputLabel: { shrink: true } }}
@@ -76,7 +76,7 @@ const AddSongForm = (props) => {
             width: "95%",
           }}
         >
-          Add Song
+          {props.editing ? "Update Song" : "Add Song"}
         </Button>
       </div>
     </Box>
