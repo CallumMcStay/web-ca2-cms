@@ -8,6 +8,7 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import DeleteIcon from "@mui/icons-material/Delete";
 import FavoriteIcon from "@mui/icons-material/Favorite";
+import EditIcon from "@mui/icons-material/Edit";``
 import Chip from "@mui/material/Chip";
 
 const Song = (props) => {
@@ -34,7 +35,7 @@ const Song = (props) => {
         />
 
         <CardContent>
-           <Box
+          <Box
             sx={{
               display: "flex",
               justifyContent: "center",
@@ -87,8 +88,8 @@ const Song = (props) => {
         </CardContent>
         <CardActions
           sx={{
-            justifyContent: "space-between",
-            padding: "20px",
+            justifyContent: "center",
+            gap: "1",
           }}
         >
           <Button
@@ -97,8 +98,7 @@ const Song = (props) => {
             sx={{ backgroundColor: "color=primary", color: "#FFFFFF" }}
             onClick={props.markDone}
           >
-            Favorite
-            <FavoriteIcon/>
+            <FavoriteIcon />
           </Button>
 
           <Button
@@ -107,8 +107,16 @@ const Song = (props) => {
             sx={{ backgroundColor: "#E22134", color: "#FFFFFF" }}
             onClick={props.deleteSong}
           >
-            Delete
             <DeleteIcon />
+          </Button>
+
+          <Button
+            variant="contained"
+            size="small"
+            sx={{ backgroundColor: "primary.main", color: "#FFFFFF" }}
+            onClick={props.editSong}
+          >
+            <EditIcon />
           </Button>
         </CardActions>
       </Card>
