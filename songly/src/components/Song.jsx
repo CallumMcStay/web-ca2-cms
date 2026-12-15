@@ -17,7 +17,7 @@ const Song = (props) => {
       <Card
         sx={{
           border: props.favorite ? "1px solid #1DB954" : "1px solid #E0E0E0",
-          backgroundColor: props.favorite ? "background.paper" : "#FFFFFF",
+          backgroundColor: "#FFFFFF",
           padding: "20px",
           boxShadow: 3,
           borderRadius: "8px",
@@ -98,7 +98,7 @@ const Song = (props) => {
             sx={{ backgroundColor: "color=primary", color: "#FFFFFF" }}
             onClick={props.favoriteSong}
           >
-            <FavoriteIcon />
+            <FavoriteIcon color={props.favorite ? "error" : "inherit"} />
           </Button>
 
           <Button

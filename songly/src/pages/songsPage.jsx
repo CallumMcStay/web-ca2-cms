@@ -1,7 +1,7 @@
 import Song from '../components/Song';
 import AddSongForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getSongs, addSong, deleteSong, updateSong, addSongToFavorites } from "../api/songly-api";
+import { getSongs, addSong, deleteSong, updateSong, addSongToFavorites, getFavoriteSongs } from "../api/songly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -9,10 +9,15 @@ function SongsPage() {
 
   const [songState, setSongState] = useState({ songs: [] });
   const [editState, setEditState] = useState({ edit: false, id: null });
+  const [favoriteIds, setFavoriteIds] = useState([]);
 
   useEffect(() => {
     getSongs().then(songs => {
       setSongState({ songs: songs });
+    });
+    getFavoriteSongs().then(favoriteSongs => {
+      const favoriteIds = favoriteSongs.map(song => song._id);
+      setFavoriteIds(favoriteIds);
     });
   }, []);
 
@@ -23,19 +28,12 @@ function SongsPage() {
     genre: ""
   });
 
-  //console.log(formState);
-
-  const doneHandler = (songIndex) => {
-    const songs = [...songState.songs];
-    songs[songIndex].favorite = !songs[songIndex].favorite;
-    updateSong(songs[songIndex]);
-    setSongState({ songs });
-  }
-
-  const favoriteSongHandler = (songIndex) => {
+  const favoriteSongHandler = async (songIndex) => {
     const songs = [...songState.songs];
     const songId = songs[songIndex]._id;
-    addSongToFavorites(songId);
+    if (favoriteIds.includes(songId)) return;
+    await addSongToFavorites(songId);
+    setFavoriteIds([...favoriteIds, songId]);
   }
 
   const deleteHandler = (songIndex) => {
@@ -120,10 +118,9 @@ function SongsPage() {
               title={song.title}
               album={song.album}
               releasedate={song.releasedate}
-              favorite={song.favorite}
+              favorite={favoriteIds.includes(song._id)}
               genre={song.genre}
               key={song._id}
-              markDone={() => doneHandler(index)}
               deleteSong={() => deleteHandler(index)}
               editSong={() => editHandler(index)}
               favoriteSong={() => favoriteSongHandler(index)}

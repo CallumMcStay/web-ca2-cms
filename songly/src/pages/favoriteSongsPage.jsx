@@ -23,13 +23,6 @@ function FavoriteSongsPage() {
     genre: ""
   });
 
-  const doneHandler = (songIndex) => {
-    const songs = [...favoriteSongState.favouriteSongs];
-    songs[songIndex].favorite = !songs[songIndex].favorite;
-    updateSong(songs[songIndex]);
-    setFavoriteSongState({ favouriteSongs: songs });
-  }
-
   const deleteHandler = (songIndex) => {
     const songs = [...favoriteSongState.favouriteSongs];
     const id = songs[songIndex]._id;
@@ -112,10 +105,9 @@ function FavoriteSongsPage() {
               title={song.title}
               album={song.album}
               releasedate={song.releasedate}
-              favorite={song.favorite}
+              favorite= {true}
               genre={song.genre}
               key={song._id}
-              markDone={() => doneHandler(index)}
               deleteSong={() => deleteHandler(index)}
               editSong={() => editHandler(index)}
             />
