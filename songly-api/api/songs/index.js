@@ -1,52 +1,63 @@
-import express from 'express';
-import Song from './songModel';
-import asyncHandler from 'express-async-handler';
+import express from "express";
+import Song from "./songModel";
+import asyncHandler from "express-async-handler";
 
 const router = express.Router(); // eslint-disable-line
 
 // Get an artist's songs
-router.get('/', async (req, res) => {
-    console.log(req.artist);
-    const songs = await Song.find({ artistId: `${req.artist._id}`});
-    res.status(200).json(songs);
+router.get("/", async (req, res) => {
+  const songs = await Song.find({ artistId: `${req.artist._id}` });
+  res.status(200).json(songs);
 });
 
 // create a song
-router.post('/', asyncHandler(async (req, res) => {
+router.post(
+  "/",
+  asyncHandler(async (req, res) => {
     const newSong = req.body;
     newSong.artistId = req.artist._id;
     const song = await Song(newSong).save();
     res.status(201).json(song);
-}));
+  }),
+);
 
 //Update Song
-router.put('/:id', async (req, res) => {
-    if(req.body._id) delete req.body._id;
-    const result = await Song.updateOne({
-        _id: req.params.id,
-    }, req.body);
-    if (result.matchedCount) {
-        res.status(200).json({ code:200, msg: 'Song Updated Successfully' });
-    } else {
-        res.status(404).json({ code: 404, msg: 'Unable to find Song' });
-    }
+router.put("/:id", async (req, res) => {
+  if (req.body._id) delete req.body._id;
+  const result = await Song.updateOne(
+    {
+      _id: req.params.id,
+      artistId: req.artist._id,
+    },
+    req.body,
+    { runValidators: true },
+  );
+  if (result.matchedCount) {
+    res.status(200).json({ code: 200, msg: "Song Updated Successfully" });
+  } else {
+    res.status(404).json({ code: 404, msg: "Unable to find Song" });
+  }
 });
 
 //Delete Song
-router.delete('/:id', async (req, res) => {
-    const result = await Song.deleteOne({
-        _id: req.params.id,
-    });
-     if (result.deletedCount) {
-        res.status(204).json();
-    } else {
-        res.status(404).json({ code: 404, msg: 'Unable to find Song' });
-    }
+router.delete("/:id", async (req, res) => {
+  const result = await Song.deleteOne({
+    _id: req.params.id,
+    artistId: req.artist._id,
+  });
+  if (result.deletedCount) {
+    res.status(204).json();
+  } else {
+    res.status(404).json({ code: 404, msg: "Unable to find Song" });
+  }
 });
 
-router.get('/artist/:uid', async (req, res) => {
-    const songs = await Song.find({ artistId: `${req.params.uid}`}).populate('artistId', 'artistname');
-    res.status(200).json(songs);
+router.get("/artist", async (req, res) => {
+  const songs = await Song.find({ artistId: req.artist._id }).populate(
+    "artistId",
+    "artistname",
+  );
+  res.status(200).json(songs);
 });
 
 export default router;
