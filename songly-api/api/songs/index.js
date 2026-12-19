@@ -39,7 +39,6 @@ router.post("/favorites/:id", async (req, res) => {
     { _id: req.artist._id },
     { $addToSet: { favoriteSongs: song._id } }
   );
-  await song.save();
   res.status(200).json({ code: 200, msg: "Song added to favorites" });
 });
 
@@ -55,21 +54,21 @@ router.put("/favorites/clear", async (req, res) => {
 // remove a song from favorites
 router.delete("/favorites/:id", async (req, res) => {
   const songId = req.params.id;
-  const song = await Song.findOne({ _id: songId, artistId: req.artist._id });
   await Artist.updateOne(
     { _id: req.artist._id },
-    { $pull: { favoriteSongs: song._id } }
+    { $pull: { favoriteSongs: songId } }
   );
-  await song.save();
   res.status(200).json({ code: 200, msg: "Song removed from favorites" });
 });
 
 //Update Song
 router.put("/:id", async (req, res) => {
   if (req.body._id) delete req.body._id;
+  if (req.body.artistId) delete req.body.artistId;
   const result = await Song.updateOne(
     {
-      _id: req.params.id
+      _id: req.params.id,
+      artistId: req.artist._id,
     },
     req.body,
     { runValidators: true },
