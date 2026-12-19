@@ -74,6 +74,19 @@ export const removeSongFromFavorites = async (id) => {
     return res;
 };
 
+export const clearFavorites = async () => {
+    const res =  fetch(
+        `http://localhost:8080/api/songs/favorites/clear`,
+        {
+            method: 'PUT',
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return res;
+};
+
 export const updateSong = async (data) => {
     const res = await fetch(
         `http://localhost:8080/api/songs/${data._id}`,

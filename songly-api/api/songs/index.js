@@ -43,7 +43,14 @@ router.post("/favorites/:id", async (req, res) => {
   res.status(200).json({ code: 200, msg: "Song added to favorites" });
 });
 
-// put a song to favorites
+// put clear favorites list
+router.put("/favorites/clear", async (req, res) => {
+  await Artist.updateOne(
+    { _id: req.artist._id },
+    { $set: { favoriteSongs: [] } }
+  );
+  res.status(200).json({ code: 200, msg: "Favorites cleared" });
+});
 
 // remove a song from favorites
 router.delete("/favorites/:id", async (req, res) => {
