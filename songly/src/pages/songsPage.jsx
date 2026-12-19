@@ -55,6 +55,16 @@ function SongsPage() {
     });
   }
 
+  const cancelEditHandler = () => {
+    setEditState({ edit: false, id: null });
+    setFormState({
+      title: "",
+      album: "",
+      releasedate: "",
+      genre: ""
+    });
+  }
+
   const formChangeHandler = (event) => {
     let form = { ...formState };
 
@@ -147,6 +157,7 @@ function SongsPage() {
             change={formChangeHandler}
             form={formState}
             editing={editState.edit}
+            cancel={cancelEditHandler}
           />
         </Grid>
       </Container>

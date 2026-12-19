@@ -82,15 +82,15 @@ const AddSongForm = (props) => {
           {props.editing ? "Update Song" : "Add Song"}
         </Button>
         <Button
-          type="Cancel"
-          variant="contained"
+          type="button"
+          variant="outlined"
           color="secondary"
           sx={{
             m: 1,
             p: 1,
             width: "95%",
           }}
-          onClick={props.cancel}
+          onClick={() => props.cancel()}
         >
           Cancel
         </Button>

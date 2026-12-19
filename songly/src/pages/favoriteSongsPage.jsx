@@ -1,5 +1,5 @@
 import FavoriteSong from '../components/FavoriteSong';
-import AddSongForm from '../components/Form';
+import EditSongForm from '../components/Form';
 import { useState, useEffect } from 'react';
 import { updateSong, getFavoriteSongs, removeSongFromFavorites } from "../api/songly-api";
 import Grid from '@mui/material/Grid';
@@ -39,6 +39,16 @@ function FavoriteSongsPage() {
       album: songs[songIndex].album,
       releasedate: songs[songIndex].releasedate.slice(0, 10),
       genre: songs[songIndex].genre
+    });
+  }
+
+  const cancelEditHandler = () => {
+    setEditState({ edit: false, id: null });
+    setFormState({
+      title: "",
+      album: "",
+      releasedate: "",
+      genre: ""
     });
   }
 
@@ -126,11 +136,12 @@ function FavoriteSongsPage() {
         <Grid container sx={{
           justifyContent: "center"
         }}>
-          <AddSongForm
+          <EditSongForm
             submit={formSubmitHandler}
             change={formChangeHandler}
             form={formState}
             editing={editState.edit}
+            cancel={cancelEditHandler}
           />
         </Grid>
       </Container>)}
