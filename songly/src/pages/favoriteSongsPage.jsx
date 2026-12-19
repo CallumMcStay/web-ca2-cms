@@ -1,7 +1,7 @@
 import FavoriteSong from '../components/FavoriteSong';
 import AddSongForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { addSong, updateSong, getFavoriteSongs, removeSongFromFavorites } from "../api/songly-api";
+import { updateSong, getFavoriteSongs, removeSongFromFavorites } from "../api/songly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -76,9 +76,6 @@ function FavoriteSongsPage() {
       await updateSong(editedSong);
       songs[index] = editedSong;
       setEditState({ edit: false, id: null });
-    } else {
-      const newSong = await addSong(form);
-      songs.push(newSong);
     }
      setFavoriteSongState({ favouriteSongs: songs });
      setFormState({
@@ -117,6 +114,7 @@ function FavoriteSongsPage() {
       {/* End Song Card Grid */}
 
       {/* Footer - Add Song Form */}
+      {editState.edit && (
       <Container
         component="footer"
         sx={{
@@ -135,7 +133,7 @@ function FavoriteSongsPage() {
             editing={editState.edit}
           />
         </Grid>
-      </Container>
+      </Container>)}
       {/* End Footer */}
 
     </>
