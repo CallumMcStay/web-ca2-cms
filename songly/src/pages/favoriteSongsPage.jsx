@@ -1,17 +1,20 @@
-import FavoriteSong from '../components/FavoriteSong';
-import EditSongForm from '../components/Form';
-import { useState, useEffect } from 'react';
-import { updateSong, getFavoriteSongs, removeSongFromFavorites } from "../api/songly-api";
-import Grid from '@mui/material/Grid';
-import Container from '@mui/material/Container';
+import FavoriteSong from "../components/FavoriteSong";
+import EditSongForm from "../components/Form";
+import { useState, useEffect } from "react";
+import {updateSong,  getFavoriteSongs, removeSongFromFavorites, clearFavorites} from "../api/songly-api";
+import Grid from "@mui/material/Grid";
+import Container from "@mui/material/Container";
+import PlaylistRemoveIcon from "@mui/icons-material/PlaylistRemove";
+import { Box, Button } from "@mui/material";
 
 function FavoriteSongsPage() {
-
-  const [favoriteSongState, setFavoriteSongState] = useState({ favouriteSongs: [] });
+  const [favoriteSongState, setFavoriteSongState] = useState({
+    favouriteSongs: [],
+  });
   const [editState, setEditState] = useState({ edit: false, id: null });
 
   useEffect(() => {
-    getFavoriteSongs().then(songs => {
+    getFavoriteSongs().then((songs) => {
       setFavoriteSongState({ favouriteSongs: songs });
     });
   }, []);
@@ -20,7 +23,7 @@ function FavoriteSongsPage() {
     title: "",
     album: "",
     releasedate: "",
-    genre: ""
+    genre: "",
   });
 
   const removeFavoriteHandler = async (songIndex) => {
@@ -29,7 +32,7 @@ function FavoriteSongsPage() {
     songs.splice(songIndex, 1);
     await removeSongFromFavorites(id);
     setFavoriteSongState({ favouriteSongs: songs });
-  }
+  };
 
   const editHandler = (songIndex) => {
     const songs = [...favoriteSongState.favouriteSongs];
@@ -38,9 +41,9 @@ function FavoriteSongsPage() {
       title: songs[songIndex].title,
       album: songs[songIndex].album,
       releasedate: songs[songIndex].releasedate.slice(0, 10),
-      genre: songs[songIndex].genre
+      genre: songs[songIndex].genre,
     });
-  }
+  };
 
   const cancelEditHandler = () => {
     setEditState({ edit: false, id: null });
@@ -48,9 +51,14 @@ function FavoriteSongsPage() {
       title: "",
       album: "",
       releasedate: "",
-      genre: ""
+      genre: "",
     });
-  }
+  };
+
+  const clearFavoritesHandler = async () => {
+    await clearFavorites();
+    setFavoriteSongState({ favouriteSongs: [] });
+  };
 
   const formChangeHandler = (event) => {
     let form = { ...formState };
@@ -72,34 +80,49 @@ function FavoriteSongsPage() {
         form = formState;
     }
     setFormState(form);
-  }
+  };
 
   console.log(formState);
-  
+
   const formSubmitHandler = async (event) => {
     event.preventDefault();
-    const songs = favoriteSongState.favouriteSongs ? [...favoriteSongState.favouriteSongs] : [];
+    const songs = favoriteSongState.favouriteSongs
+      ? [...favoriteSongState.favouriteSongs]
+      : [];
     const form = { ...formState };
     if (editState.edit) {
-      const index = songs.findIndex(song => song._id === editState.id);
+      const index = songs.findIndex((song) => song._id === editState.id);
       const editedSong = { ...songs[index], ...form };
       await updateSong(editedSong);
       songs[index] = editedSong;
       setEditState({ edit: false, id: null });
     }
-     setFavoriteSongState({ favouriteSongs: songs });
-     setFormState({
+    setFavoriteSongState({ favouriteSongs: songs });
+    setFormState({
       title: "",
       album: "",
       releasedate: "",
       genre: ""
     });
-  }
+  };
 
   return (
     <>
       {/* Song Card Grid */}
       <Container maxWidth="md" component="main">
+        {favoriteSongState.favouriteSongs.length > 0 && (
+          <Box sx={{ display: "flex", justifyContent: "center", mb: 2 }}>
+          <Button
+            variant="contained"
+            size="small"
+            sx={{ backgroundColor: "#E22134", color: "#FFFFFF" }}
+            onClick={clearFavoritesHandler}
+          >
+            <PlaylistRemoveIcon /> Clear Favorites
+          </Button>
+        </Box>
+        )}
+
         <Grid
           container
           spacing={5}
@@ -112,7 +135,7 @@ function FavoriteSongsPage() {
               title={song.title}
               album={song.album}
               releasedate={song.releasedate}
-              favorite= {true}
+              favorite={true}
               genre={song.genre}
               key={song._id}
               removeFavorite={() => removeFavoriteHandler(index)}
@@ -125,28 +148,31 @@ function FavoriteSongsPage() {
 
       {/* Footer - Add Song Form */}
       {editState.edit && (
-      <Container
-        component="footer"
-        sx={{
-          borderTop: (theme) => `1px solid ${theme.palette.divider}`,
-          my: 6,
-          py: 6,
-        }}
-      >
-        <Grid container sx={{
-          justifyContent: "center"
-        }}>
-          <EditSongForm
-            submit={formSubmitHandler}
-            change={formChangeHandler}
-            form={formState}
-            editing={editState.edit}
-            cancel={cancelEditHandler}
-          />
-        </Grid>
-      </Container>)}
+        <Container
+          component="footer"
+          sx={{
+            borderTop: (theme) => `1px solid ${theme.palette.divider}`,
+            my: 6,
+            py: 6,
+          }}
+        >
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+            }}
+          >
+            <EditSongForm
+              submit={formSubmitHandler}
+              change={formChangeHandler}
+              form={formState}
+              editing={editState.edit}
+              cancel={cancelEditHandler}
+            />
+          </Grid>
+        </Container>
+      )}
       {/* End Footer */}
-
     </>
   );
 }
