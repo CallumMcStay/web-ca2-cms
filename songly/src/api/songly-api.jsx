@@ -61,6 +61,19 @@ export const deleteSong = async (id) => {
     return res;
 };
 
+export const removeSongFromFavorites = async (id) => {
+    const res =  fetch(
+        `http://localhost:8080/api/songs/favorites/${id}`,
+        {
+            method: 'DELETE',
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return res;
+};
+
 export const updateSong = async (data) => {
     const res = await fetch(
         `http://localhost:8080/api/songs/${data._id}`,

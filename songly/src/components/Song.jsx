@@ -45,7 +45,7 @@ const Song = (props) => {
             }}
           >
             <Chip
-              label={`Due: ${props.genre}`}
+              label={`Genre: ${props.genre}`}
               sx={{
                 backgroundColor: "primary.main",
                 color: "#FFFFFF",
@@ -66,7 +66,7 @@ const Song = (props) => {
             }}
           >
             <Chip
-              label={`Due: ${props.releasedate}`}
+              label={`Release Date: ${props.releasedate}`}
               sx={{
                 backgroundColor: "primary.main",
                 color: "#FFFFFF",

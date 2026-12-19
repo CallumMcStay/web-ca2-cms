@@ -1,7 +1,7 @@
-import Song from '../components/Song';
+import FavoriteSong from '../components/FavoriteSong';
 import AddSongForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { addSong, deleteSong, updateSong, getFavoriteSongs } from "../api/songly-api";
+import { addSong, updateSong, getFavoriteSongs, removeSongFromFavorites } from "../api/songly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -23,11 +23,11 @@ function FavoriteSongsPage() {
     genre: ""
   });
 
-  const deleteHandler = (songIndex) => {
+  const removeFavoriteHandler = async (songIndex) => {
     const songs = [...favoriteSongState.favouriteSongs];
     const id = songs[songIndex]._id;
     songs.splice(songIndex, 1);
-    deleteSong(id);
+    await removeSongFromFavorites(id);
     setFavoriteSongState({ favouriteSongs: songs });
   }
 
@@ -101,14 +101,14 @@ function FavoriteSongsPage() {
           }}
         >
           {favoriteSongState.favouriteSongs.map((song, index) => (
-            <Song
+            <FavoriteSong
               title={song.title}
               album={song.album}
               releasedate={song.releasedate}
               favorite= {true}
               genre={song.genre}
               key={song._id}
-              deleteSong={() => deleteHandler(index)}
+              removeFavorite={() => removeFavoriteHandler(index)}
               editSong={() => editHandler(index)}
             />
           ))}
